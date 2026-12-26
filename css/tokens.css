@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
 
-  /* Neutrale helle Basis (pundr-v1) */
+  /* Neutrale helle Basis */
   --bg-page: #fcfafb;
   --bg-surface: #ffffff;
   --bg-subtle: #f7eff3;
@@ -10,13 +10,13 @@
   --bg-tint-kh: #fdf6e7;
   --bg-tint-sage: #f7eff3;
 
-  /* Textfarben (pundr-v1) */
+  /* Textfarben */
   --text: #24161e;
   --text-soft: #4e3b45;
   --text-muted: #66505b;
   --heading: #460022;
 
-  /* Linien (pundr-v1; für >= 3:1 auf Formularfeldern ggf. --border-control auf #85767e setzen) */
+  /* Linien (für >= 3:1 auf Formularfeldern ggf. --border-control auf #85767e setzen) */
   --border: #e7d9e0;
   --border-strong: #d4bdc9;
   --border-fh: #d9b6c7;
@@ -28,7 +28,7 @@
   --border-kh-control: #8a5c00;
   --border-sage-control: #d4bdc9;
 
-  /* Markenakzente (pundr-v1) */
+  /* Markenakzente */
   --bordeaux: #660033;
   --berry-flame: #b10a68;
   --gold-brand: #efb30e;
@@ -45,7 +45,7 @@
   --accent-fh-hover: #b10a68;
   --accent-fh-strong: #660033;
 
-  /* Gold / Ocker & gemappte Sage-Rollen (pundr-v1 kennt kein Petrol) */
+  /* Gold / Ocker & gemappte Sage-Rollen */
   --accent-kh-text: #744d00;
   --accent-kh-strong: #8a5c00;
   --accent-sage: #660033;
@@ -57,12 +57,12 @@
   --accent-kh-decor-2: #dd9933;
   --accent-kh-decor-3: #f6c433;
 
-  /* Demo-Banner (pundr-v1 .demo-banner) */
+  /* Demo-Banner */
   --banner-bg: #b3261e;
   --banner-text: #ffffff;
   --banner-hover: rgba(255, 255, 255, 0.16);
 
-  /* Tabellenkopf & Footer (pundr-v1) */
+  /* Tabellenkopf & Footer */
   --table-head-bg: #460022;
   --table-head-text: #ffffff;
   --footer-bg: #2b0718;
@@ -73,7 +73,7 @@
   --footer-link-hover: #efb30e;
   --footer-border: rgba(255, 255, 255, 0.14);
 
-  /* Hero & Backdrops (pundr-v1) */
+  /* Hero & Backdrops*/
   --hero-bg: linear-gradient(180deg, #ffffff 0%, #fcfafb 100%);
   --hero-stripe: linear-gradient(
     90deg,
@@ -85,7 +85,7 @@
   --backdrop-bg: rgba(34, 4, 18, 0.55);
   --backdrop-lightbox: rgba(34, 4, 18, 0.88);
 
-  /* Fokus & ÖPNV (pundr-v1) */
+  /* Fokus & ÖPNV */
   --focus-ring: #b10a68;
   --transit-u-bahn: #7c4f24;
   --transit-s-bahn: #2f6b3e;
@@ -96,7 +96,7 @@
   /* Statische Lagepläne: kein <picture media>, damit manuelle Umschaltung greift */
   --map-filter: none;
 
-  /* Pflaumen-getönte Schatten (pundr-v1) */
+  /* Pflaumen-getönte Schatten */
   --shadow-xs: 0 1px 2px rgba(70, 0, 34, 0.05);
   --shadow-sm: 0 6px 20px rgba(70, 0, 34, 0.06);
   --shadow-md: 0 14px 36px rgba(70, 0, 34, 0.10);
@@ -105,7 +105,7 @@
   --shadow-tab: 0 4px 12px rgba(70, 0, 34, 0.18);
   --shadow-logo: 0 2px 8px rgba(102, 0, 51, 0.10);
 
-  /* Typografie (pundr-v1 System-Font-Stack inkl. Noto Sans) */
+  /* Typografie */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.91rem;
@@ -121,7 +121,7 @@
   --tracking-wide: 0.08em;
   --measure: 64ch;
 
-  /* Radien (pundr-v1) */
+  /* Radien */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -129,7 +129,7 @@
   --radius-pill: 999px;
   --radius-transit: 6px;
 
-  /* Abstände & Layout (Container 1180px & Header 78px wie pundr-v1) */
+  /* Abstände & Layout */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
