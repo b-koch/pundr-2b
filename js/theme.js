@@ -1,8 +1,8 @@
 (() => {
   const STORAGE_KEY = "pr-theme";
   const root = document.documentElement;
-  /* Für Demo auf light gestellt. */
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+  
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   function readStoredTheme() {
     try {
@@ -18,7 +18,9 @@
     if (manual === "light" || manual === "dark") {
       return manual;
     }
-    return mediaQuery.matches ? "dark" : "light";
+    /* Für Demo auf light gestellt. */
+    return "light";
+    // return mediaQuery.matches ? "dark" : "light";
   }
 
   function syncToggleButtons() {
