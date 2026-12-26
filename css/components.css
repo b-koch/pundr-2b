@@ -862,6 +862,86 @@
   padding-top: var(--space-2);
 }
 
+/* Text-Bild-Spalte (z. B. Startseite „Was ist Ergotherapie?“) */
+.split-media {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .split-media {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.split-media__content > p {
+  max-width: var(--measure);
+}
+
+.editorial-media {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.editorial-media__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: var(--photo-filter);
+}
+
+@media (min-width: 56rem) {
+  .editorial-media__img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.media-caption {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Karten mit Kopfband-Bild (z. B. Standort-Karten auf der Startseite) */
+.card--media {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.card__media {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-tint-fh);
+}
+
+.card--kh .card__media {
+  background: var(--bg-tint-kh);
+}
+
+.card__media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: var(--photo-filter);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 24px;
+  flex: 1 1 auto;
+}
+
 /* 3- und 4-Schritte-Ablauf */
 .steps {
   list-style: none;
@@ -1875,6 +1955,7 @@
 
   .schedule-wrap,
   .card,
+  .editorial-media,
   .facts-strip__item {
     box-shadow: none !important;
     border-color: #999999 !important;
