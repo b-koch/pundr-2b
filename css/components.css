@@ -645,6 +645,14 @@
   margin-top: var(--space-6);
 }
 
+.page-hero__actions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .hero__locations {
   margin-top: 1.35rem;
   padding-top: 1rem;
@@ -1641,6 +1649,7 @@
   display: grid;
   gap: 16px;
   grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--space-8);
 }
 
 @media (min-width: 22.5625rem) {
