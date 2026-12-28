@@ -1322,7 +1322,7 @@
   }
 }
 
-/* Gruppen-Karten: Termine immer unten mit gestrichelter Trennlinie */
+/* Gruppen-Karten */
 .group-card__body {
   display: grid;
   gap: var(--space-3);
@@ -1338,6 +1338,46 @@
 
 .group-card__lead {
   margin: 0;
+}
+
+/* Wochenplan als gestapelte horizontale Tageskarten */
+.schedule-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.schedule-day-row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.schedule-day-row__head {
+  padding-top: 10px;
+}
+
+.schedule-day-row__slots {
+  padding-inline-start: var(--space-5);
+  border-inline-start: 1px dashed var(--border-strong);
+}
+
+.schedule-slot {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 20px;
+}
+
+.schedule-slot__group {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.schedule-slot .slot-card__location {
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* Kompakter Wochenplan (nur mobil) */
