@@ -9,7 +9,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gruppentherapie – Promny &amp; Reichenbach">
-  <meta property="og:description" content="Alle 6 festen Erwachsenengruppen-Termine nach Standort und Wochentag filterbar.">
+  <meta property="og:description" content="Alle 6 festen Erwachsenengruppen-Termine in Friedrichshain und Karlshorst.">
   <link rel="icon" href="assets/logo-192.png" type="image/png">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -135,42 +135,21 @@
     <section class="section" aria-labelledby="gruppen-liste-titel">
       <div class="container">
         <div class="cluster" style="justify-content: space-between; margin-bottom: var(--space-4);">
-          <h2 id="gruppen-liste-titel" style="margin: 0;">Termine filtern</h2>
+          <h2 id="gruppen-liste-titel" style="margin: 0;">Termine &amp; Wochenplan</h2>
           <button type="button" class="btn btn--secondary no-print" data-print-schedule>Wochenplan drucken</button>
         </div>
 
         <div class="filter-bar no-print">
-          <div class="segmented" role="group" aria-label="Standort filtern">
-            <button type="button" class="segmented__btn" data-filter-loc="all" aria-pressed="true">Alle</button>
-            <button type="button" class="segmented__btn" data-filter-loc="fh" aria-pressed="false">FH</button>
-            <button type="button" class="segmented__btn" data-filter-loc="kh" aria-pressed="false">KH</button>
-          </div>
-
-          <div class="chip-strip" role="group" aria-label="Wochentag filtern">
-            <button type="button" class="chip" data-filter-day="all" aria-pressed="true">Alle Tage</button>
-            <button type="button" class="chip" data-filter-day="Mo" aria-pressed="false">Mo</button>
-            <button type="button" class="chip" data-filter-day="Di" aria-pressed="false">Di</button>
-            <button type="button" class="chip" data-filter-day="Do" aria-pressed="false">Do</button>
-          </div>
-
-          <div class="view-switch" role="group" aria-label="Ansicht wechseln">
+          <div class="view-switch no-print" role="group" aria-label="Ansicht wechseln">
             <button type="button" class="segmented__btn" data-view-mode="groups" aria-pressed="true">Nach Gruppe</button>
             <button type="button" class="segmented__btn" data-view-mode="schedule" aria-pressed="false">Wochenplan</button>
           </div>
         </div>
 
-        <p class="visually-hidden" aria-live="polite" data-filter-status>6 Termine angezeigt.</p>
-
-        <div class="empty-state" data-empty-state hidden>
-          <p><strong>Keine passenden Termine für diese Auswahl.</strong></p>
-          <p class="small muted">Wählen Sie einen anderen Standort oder Wochentag.</p>
-          <button type="button" class="btn btn--secondary" data-reset-filters>Filter zurücksetzen</button>
-        </div>
-
         <!-- Mobil: genau eine chronologische Liste (keine doppelte Karte + Tabelle) -->
-        <div class="groups-mobile" data-mobile-panel>
+        <div class="groups-mobile">
           <ul class="slot-list">
-            <li class="slot-card slot-card--fh" data-slot-card data-loc="fh" data-day="Mo">
+            <li class="slot-card slot-card--fh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Mo · 09:30–11:00 Uhr</span>
                 <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -183,7 +162,7 @@
               </details>
             </li>
 
-            <li class="slot-card slot-card--fh" data-slot-card data-loc="fh" data-day="Mo">
+            <li class="slot-card slot-card--fh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Mo · 12:30–14:00 Uhr</span>
                 <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -196,7 +175,7 @@
               </details>
             </li>
 
-            <li class="slot-card slot-card--kh" data-slot-card data-loc="kh" data-day="Di">
+            <li class="slot-card slot-card--kh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Di · 09:30–11:00 Uhr</span>
                 <span class="badge badge--kh">KH · Wandlitzstr. 37</span>
@@ -209,7 +188,7 @@
               </details>
             </li>
 
-            <li class="slot-card slot-card--kh" data-slot-card data-loc="kh" data-day="Di">
+            <li class="slot-card slot-card--kh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Di · 11:30–13:00 Uhr</span>
                 <span class="badge badge--kh">KH · Wandlitzstr. 37</span>
@@ -222,7 +201,7 @@
               </details>
             </li>
 
-            <li class="slot-card slot-card--fh" data-slot-card data-loc="fh" data-day="Do">
+            <li class="slot-card slot-card--fh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Do · 13:00–14:30 Uhr</span>
                 <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -240,7 +219,7 @@
               </details>
             </li>
 
-            <li class="slot-card slot-card--fh" data-slot-card data-loc="fh" data-day="Do">
+            <li class="slot-card slot-card--fh">
               <div class="slot-card__top">
                 <span class="slot-card__time">Do · 15:00–16:30 Uhr</span>
                 <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -259,17 +238,17 @@
         <div class="groups-desktop">
           <div class="view-groups" data-view-panel="groups">
             <div class="grid-2">
-              <article class="card card--flat" data-group-card>
+              <article class="card card--flat">
                 <h3 class="card-heading-inline">Achtsamkeit</h3>
                 <p class="small muted">Selbstfürsorge, Genuss und Entspannung üben und in den Alltag integrieren; bewusstes Reflektieren, Wahrnehmen mit allen Sinnen und Entschleunigung erfahren.</p>
                 <ul class="slot-list">
-                  <li class="slot-card slot-card--kh" data-group-slot data-loc="kh" data-day="Di">
+                  <li class="slot-card slot-card--kh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Di · 11:30–13:00 Uhr</span>
                       <span class="badge badge--kh">KH · Wandlitzstr. 37</span>
                     </div>
                   </li>
-                  <li class="slot-card slot-card--fh" data-group-slot data-loc="fh" data-day="Do">
+                  <li class="slot-card slot-card--fh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Do · 15:00–16:30 Uhr</span>
                       <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -279,17 +258,17 @@
                 <p class="xs muted">Leitung: [PLATZHALTER: Gruppenleitung-Link]</p>
               </article>
 
-              <article class="card card--flat" data-group-card>
+              <article class="card card--flat">
                 <h3 class="card-heading-inline">Handwerk</h3>
                 <p class="small muted">Ins Handeln kommen; bewusst, fokussiert und nach eigenen Bedürfnissen sowohl kreativ als auch handwerklich arbeiten.</p>
                 <ul class="slot-list">
-                  <li class="slot-card slot-card--fh" data-group-slot data-loc="fh" data-day="Mo">
+                  <li class="slot-card slot-card--fh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Mo · 09:30–11:00 Uhr</span>
                       <span class="badge badge--fh">FH · Bänschstr. 42</span>
                     </div>
                   </li>
-                  <li class="slot-card slot-card--fh" data-group-slot data-loc="fh" data-day="Mo">
+                  <li class="slot-card slot-card--fh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Mo · 12:30–14:00 Uhr</span>
                       <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -299,11 +278,11 @@
                 <p class="xs muted">Leitung: [PLATZHALTER: Gruppenleitung-Link]</p>
               </article>
 
-              <article class="card card--flat" data-group-card>
+              <article class="card card--flat">
                 <h3 class="card-heading-inline">Kunsttherapie</h3>
                 <p class="small muted">Über bildnerisches und kreatives Gestalten mit diversen Materialien und Techniken einen Zugang zu inneren Themen finden und diese ausdrücken.</p>
                 <ul class="slot-list">
-                  <li class="slot-card slot-card--kh" data-group-slot data-loc="kh" data-day="Di">
+                  <li class="slot-card slot-card--kh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Di · 09:30–11:00 Uhr</span>
                       <span class="badge badge--kh">KH · Wandlitzstr. 37</span>
@@ -313,7 +292,7 @@
                 <p class="xs muted">Leitung: [PLATZHALTER: Gruppenleitung-Link]</p>
               </article>
 
-              <article class="card card--flat" data-group-card>
+              <article class="card card--flat">
                 <h3 class="card-heading-inline">ADL (Aktivitäten des täglichen Lebens)</h3>
                 <p class="small muted">Alltagskommunikation üben, eigene Strukturen und Mechanismen benennen, neue Erfahrungswerte durch Strategien und Selbsterfahrung sammeln, Verhalten in Freizeit und Arbeit reflektieren.</p>
                 <ul class="small muted">
@@ -322,7 +301,7 @@
                   <li>Balance zwischen Freizeit und Arbeit sichtbar machen</li>
                 </ul>
                 <ul class="slot-list">
-                  <li class="slot-card slot-card--fh" data-group-slot data-loc="fh" data-day="Do">
+                  <li class="slot-card slot-card--fh">
                     <div class="slot-card__top">
                       <span class="slot-card__time">Do · 13:00–14:30 Uhr</span>
                       <span class="badge badge--fh">FH · Bänschstr. 42</span>
@@ -346,37 +325,37 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr data-slot-row data-loc="fh" data-day="Mo">
+                  <tr>
                     <td>Montag</td>
                     <td>09:30–11:00 Uhr</td>
                     <td>Handwerk</td>
                     <td><span class="badge badge--fh">FH</span> Bänschstr. 42</td>
                   </tr>
-                  <tr data-slot-row data-loc="fh" data-day="Mo">
+                  <tr>
                     <td>Montag</td>
                     <td>12:30–14:00 Uhr</td>
                     <td>Handwerk</td>
                     <td><span class="badge badge--fh">FH</span> Bänschstr. 42</td>
                   </tr>
-                  <tr data-slot-row data-loc="kh" data-day="Di">
+                  <tr>
                     <td>Dienstag</td>
                     <td>09:30–11:00 Uhr</td>
                     <td>Kunsttherapie</td>
                     <td><span class="badge badge--kh">KH</span> Wandlitzstr. 37</td>
                   </tr>
-                  <tr data-slot-row data-loc="kh" data-day="Di">
+                  <tr>
                     <td>Dienstag</td>
                     <td>11:30–13:00 Uhr</td>
                     <td>Achtsamkeit</td>
                     <td><span class="badge badge--kh">KH</span> Wandlitzstr. 37</td>
                   </tr>
-                  <tr data-slot-row data-loc="fh" data-day="Do">
+                  <tr>
                     <td>Donnerstag</td>
                     <td>13:00–14:30 Uhr</td>
                     <td>ADL (Aktivitäten des täglichen Lebens)</td>
                     <td><span class="badge badge--fh">FH</span> Bänschstr. 42</td>
                   </tr>
-                  <tr data-slot-row data-loc="fh" data-day="Do">
+                  <tr>
                     <td>Donnerstag</td>
                     <td>15:00–16:30 Uhr</td>
                     <td>Achtsamkeit</td>

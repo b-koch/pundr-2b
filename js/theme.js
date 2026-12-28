@@ -20,7 +20,7 @@
     }
     /* Für Demo auf light gestellt. */
     return "light";
-    // return mediaQuery.matches ? "dark" : "light";
+    return mediaQuery.matches ? "dark" : "light";
   }
 
   function syncToggleButtons() {

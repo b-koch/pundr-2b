@@ -1384,43 +1384,7 @@
   box-shadow: var(--shadow-tab);
 }
 
-/* Gruppen-Filter */
-.filter-bar {
-  display: grid;
-  gap: 12px;
-  padding: 14px 16px;
-  margin-bottom: 1.5rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-}
-
-@media (min-width: 52rem) {
-  .filter-bar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 16px;
-  }
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-tint-fh);
-  border: 1px solid var(--border-strong);
-  width: 100%;
-}
-
-@media (min-width: 52rem) {
-  .segmented {
-    width: auto;
-    min-width: 14rem;
-  }
-}
-
+/* Gruppen-Ansichtsumschalter */
 .segmented__btn {
   min-height: var(--touch-min);
   padding: 0 var(--space-3);
@@ -1446,46 +1410,6 @@
   color: var(--active-pill-text);
 }
 
-.chip-strip {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding-bottom: 2px;
-  scrollbar-width: thin;
-}
-
-.chip {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-min);
-  padding: 0 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--bg-page);
-  color: var(--text-soft);
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all var(--duration-fast) var(--ease-calm);
-}
-
-.chip:hover {
-  border-color: var(--brand);
-  color: var(--brand-deep);
-  background: var(--bg-tint-fh);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--active-pill-bg);
-  border-color: var(--active-pill-bg);
-  color: var(--active-pill-text);
-}
-
 .view-switch {
   display: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1498,6 +1422,8 @@
 @media (min-width: 52rem) {
   .view-switch {
     display: grid;
+    width: fit-content;
+    margin-bottom: 1.5rem;
   }
 }
 
@@ -1546,15 +1472,6 @@
 
 .schedule-table tbody tr:hover {
   background: var(--bg-tint-fh);
-}
-
-.empty-state {
-  padding: var(--space-8) var(--space-5);
-  text-align: center;
-  color: var(--text-muted);
-  background: var(--bg-page);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
 }
 
 /* Team-Raster */
@@ -1938,7 +1855,7 @@
   .site-header,
   .mobile-nav,
   .jump-bar,
-  .filter-bar,
+  .view-switch,
   .btn,
   .btn--copy,
   .site-footer,
