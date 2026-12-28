@@ -682,13 +682,11 @@
 }
 
 .triage-matrix__head {
-  padding: 14px 20px;
+  padding: 14px 20px 6px 20px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--heading);
 }
 
@@ -745,7 +743,6 @@
 .triage-row__links a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--touch-min);
 }
 
 /* Status- & Schließzeiten-Band */
