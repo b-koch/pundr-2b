@@ -1827,10 +1827,27 @@
   gap: var(--space-1);
 }
 
-/* Demo-Kontaktformular */
-.form {
-  display: grid;
+.card:has(.form) {
   gap: var(--space-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-4);
+}
+
+.field--grow {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.field--grow textarea {
+  height: 100%;
+  min-height: 7rem; /* preserves your existing floor on short/stacked viewports */
 }
 
 .field {
