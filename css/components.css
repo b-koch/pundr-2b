@@ -1189,7 +1189,7 @@
 .facts-strip {
   display: grid;
   gap: var(--space-4);
-  margin: var(--space-8) 0 0;
+  margin: var(--space-8) 0;
   padding: 0;
 }
 
