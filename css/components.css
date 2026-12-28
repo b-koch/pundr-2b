@@ -572,6 +572,11 @@
 }
 
 .section--subtle {
+  background: var(--bg-tint-primary);
+  border-block: 1px solid var(--border);
+}
+
+.section--dark {
   background: var(--bg-tint-deep);
   border-block: 1px solid var(--border);
 }

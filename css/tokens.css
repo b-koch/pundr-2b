@@ -2,14 +2,14 @@
   color-scheme: light;
 
   /* Neutrale helle Basis */
-  --bg-page: #fcfafb;
+  --bg-page: #faf9fa;
   --bg-surface: #ffffff;
-  --bg-subtle: #f7eff3;
+  --bg-subtle: #f9f4f7;
   --bg-header: rgba(255, 255, 255, 0.96);
-  --bg-tint-primary: #f7eff3;
+  --bg-tint-primary: #f6eef2;
   --bg-tint-secondary: #fdf6e7;
-  --bg-tint-alt: #f7eff3;
-  --bg-tint-deep: #f2eaef;
+  --bg-tint-alt: #efe5eb;
+  --bg-tint-deep: #efe5eb;
 
   /* Textfarben */
   --text: #24161e;
@@ -19,8 +19,8 @@
 
   /* Linien (für >= 3:1 auf Formularfeldern ggf. --border-control auf #85767e setzen) */
   --border: #e7d9e0;
-  --border-strong: #d4bdc9;
-  --border-primary: #d9b6c7;
+  --border-strong: #d8c2cd;
+  --border-primary: #d8b5c6;
   --border-secondary: #e4c986;
   --border-secondary-soft: #ead4a0;
   --border-alt: #e7d9e0;
@@ -75,7 +75,7 @@
   --footer-border: rgba(255, 255, 255, 0.16);
 
   /* Hero & Backdrops*/
-  /* --hero-bg: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-tint-primary) 100%); */
+  /* --hero-bg: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-tint-primary) 100%); */
   --hero-bg: var(--bg-tint-primary);
   --hero-stripe: linear-gradient(
     90deg,
