@@ -815,6 +815,10 @@
   }
 }
 
+.specialties-grid {
+  margin-bottom: var(--space-8);
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -854,9 +858,12 @@
   border: 1px solid var(--border-secondary);
 }
 
+
 .card__footer {
   margin-top: auto;
   padding-top: var(--space-2);
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 /* Text-Bild-Spalte (z. B. Startseite „Was ist Ergotherapie?“) */

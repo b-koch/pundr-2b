@@ -3,9 +3,28 @@
   const areaDetails = Array.from(document.querySelectorAll(".area-details"));
   const jumpLinks = Array.from(document.querySelectorAll(".jump-bar__link"));
 
+  function decodeHashId(rawHash) {
+    if (!rawHash || rawHash.length < 2) return "";
+    try {
+      return decodeURIComponent(rawHash.slice(1));
+    } catch {
+      return rawHash.slice(1);
+    }
+  }
+
+  function openTargetDetails(id) {
+    if (!id) return null;
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      return target;
+    }
+    return null;
+  }
+
   /* Auf Mobilgeräten kompakt einklappen, Desktop zeigt alle Fachbereiche direkt offen */
   function syncAccordionMode() {
-    const hashId = window.location.hash.replace("#", "");
+    const hashId = decodeHashId(window.location.hash);
     areaDetails.forEach((detail, index) => {
       if (desktopQuery.matches) {
         detail.open = true;
@@ -15,16 +34,25 @@
         detail.open = index === 0 && !hashId;
       }
     });
+    openTargetDetails(hashId);
   }
 
   syncAccordionMode();
   desktopQuery.addEventListener("change", syncAccordionMode);
 
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const href = link.getAttribute("href");
+    if (!href || href.length < 2) return;
+
+    const id = decodeHashId(href);
+    openTargetDetails(id);
+  });
+
   window.addEventListener("hashchange", () => {
-    const target = document.getElementById(window.location.hash.replace("#", ""));
-    if (target && target.matches(".area-details")) {
-      target.open = true;
-    }
+    openTargetDetails(decodeHashId(window.location.hash));
   });
 
   if (jumpLinks.length === 0 || !("IntersectionObserver" in window)) {
