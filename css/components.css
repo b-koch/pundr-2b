@@ -217,6 +217,7 @@
 }
 
 @media (min-width: 64rem) {
+
   .primary-nav,
   .header-actions .header-cta {
     display: inline-flex;
@@ -324,7 +325,7 @@
   gap: var(--space-1);
 }
 
-.mobile-nav__list li + li {
+.mobile-nav__list li+li {
   margin-top: 0;
 }
 
@@ -484,7 +485,6 @@
   border-color: var(--border-secondary);
 }
 
-/* Neutrale v1-.pill-Optik: bleibt neben FH (Rosé) und KH (Gold) klar unterscheidbar */
 .badge--alt {
   background: var(--bg-surface);
   color: var(--brand-deep);
@@ -521,7 +521,7 @@
   margin: 0;
 }
 
-.transit-list li + li {
+.transit-list li+li {
   margin-top: 0;
 }
 
@@ -582,13 +582,13 @@
 }
 
 /* Doppelte 1px-Nähte zwischen direkt angrenzenden Sektionen vermeiden */
-.hero + .section--surface,
-.page-hero + .section--surface,
-.page-hero + .section--subtle,
-.section--surface + .section--subtle,
-.section--subtle + .section--surface,
-.section--surface + .section--tint-alt,
-.section--subtle + .section--tint-alt {
+.hero+.section--surface,
+.page-hero+.section--surface,
+.page-hero+.section--subtle,
+.section--surface+.section--subtle,
+.section--subtle+.section--surface,
+.section--surface+.section--tint-alt,
+.section--subtle+.section--tint-alt {
   border-top: 0;
 }
 
@@ -700,7 +700,7 @@
   transition: background-color var(--duration-fast) var(--ease-calm);
 }
 
-.triage-row + .triage-row {
+.triage-row+.triage-row {
   border-top: 1px solid var(--border);
 }
 
@@ -875,7 +875,7 @@
   }
 }
 
-.split-media__content > p {
+.split-media__content>p {
   max-width: var(--measure);
 }
 
@@ -1168,23 +1168,40 @@
 /* Fakten-Leiste */
 .facts-strip {
   display: grid;
-  gap: 12px;
-  margin: 0;
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0;
   padding: 0;
+}
+
+.facts-strip__item {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
 @media (min-width: 48rem) {
   .facts-strip {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
   }
-}
 
-.facts-strip__item {
-  background: var(--bg-surface);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 13px 15px;
-  box-shadow: none;
+  .facts-strip__item {
+    padding-inline: var(--space-4);
+  }
+
+  .facts-strip__item:first-child {
+    padding-inline-start: 0;
+  }
+
+  .facts-strip__item:last-child {
+    padding-inline-end: 0;
+  }
+
+  .facts-strip__item+.facts-strip__item {
+    border-inline-start: 1px solid var(--border);
+  }
 }
 
 .facts-strip__item dt {
@@ -1211,7 +1228,7 @@
   margin: 0;
 }
 
-.slot-list li + li {
+.slot-list li+li {
   margin-top: 0;
 }
 
@@ -1235,10 +1252,27 @@
 
 .slot-card__top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.slot-card__location {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 48rem) {
+  .slot-card__top {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+
+  .slot-card__location {
+    text-align: right;
+  }
 }
 
 .slot-card__time {
@@ -1286,6 +1320,96 @@
   .groups-desktop {
     display: block;
   }
+}
+
+/* Gruppen-Karten: Termine immer unten mit gestrichelter Trennlinie */
+.group-card__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.group-card__slots {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.group-card__lead {
+  margin: 0;
+}
+
+/* Kompakter Wochenplan (nur mobil) */
+.compact-schedule {
+  margin-top: var(--space-6);
+  gap: var(--space-4);
+}
+
+.compact-schedule__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.compact-schedule__days {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.compact-day {
+  padding: var(--space-4);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.compact-day__heading {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.compact-day__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.compact-day__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.compact-day__time {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.compact-day__group {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-align: right;
+}
+
+.compact-day__location {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.compact-schedule__note {
+  margin: 0;
 }
 
 .print-head {
@@ -1701,13 +1825,12 @@
   resize: vertical;
 }
 
-/* Dunkel-pflaumenfarbener Footer mit Gold-Akzent (v1-Struktur, v2-Tokens) */
 .site-footer {
   margin-top: auto;
   padding-block: 2.5rem 1.8rem;
   background: var(--footer-bg);
   color: var(--footer-text);
-  border-top: 3px solid var(--palette-secondary);
+  border-top: none;
   font-size: 0.9rem;
 }
 
@@ -1787,7 +1910,7 @@
 }
 
 .site-footer :focus-visible {
-  outline-color: var(--palette-secondary);
+  outline-color: #f7dbe8;
 }
 
 .site-footer__bottom {
@@ -1818,6 +1941,7 @@
 
 /* Druckansicht für Wartezimmer-Aushang (gruppen.html) */
 @media print {
+
   :root,
   :root[data-theme="dark"] {
     color-scheme: light;

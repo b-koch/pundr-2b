@@ -64,15 +64,16 @@
   --banner-hover: rgba(255, 255, 255, 0.16);
 
   /* Tabellenkopf & Footer */
+  /* Tabellenkopf & Footer */
   --table-head-bg: #460022;
   --table-head-text: #ffffff;
-  --footer-bg: #2b0718;
+  --footer-bg: #460022;
   --footer-text: #ebd6df;
   --footer-muted: #d6bac7;
-  --footer-heading: #efb30e;
+  --footer-heading: #ffffff;
   --footer-link: #f7dbe8;
-  --footer-link-hover: #efb30e;
-  --footer-border: rgba(255, 255, 255, 0.14);
+  --footer-link-hover: #ffffff;
+  --footer-border: rgba(255, 255, 255, 0.16);
 
   /* Hero & Backdrops*/
   /* --hero-bg: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-subtle) 100%); */
@@ -291,9 +292,9 @@
   --footer-bg: #14060c;
   --footer-text: #ebd6df;
   --footer-muted: #d6bac7;
-  --footer-heading: #efb30e;
+  --footer-heading: #f8ecf2;
   --footer-link: #f7dbe8;
-  --footer-link-hover: #efb30e;
+  --footer-link-hover: #ffffff;
   --footer-border: rgba(255, 255, 255, 0.14);
 
   --hero-bg: linear-gradient(180deg, #22131a 0%, #170d12 100%);
