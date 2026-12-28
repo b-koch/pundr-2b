@@ -1,6 +1,5 @@
 (() => {
   const viewButtons = Array.from(document.querySelectorAll("[data-view-mode]"));
-  const printBtn = document.querySelector("[data-print-schedule]");
   const groupView = document.querySelector("[data-view-panel='groups']");
   const scheduleView = document.querySelector("[data-view-panel='schedule']");
 
@@ -22,12 +21,6 @@
       applyView();
     });
   });
-
-  if (printBtn) {
-    printBtn.addEventListener("click", () => {
-      window.print();
-    });
-  }
 
   applyView();
 })();
