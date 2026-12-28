@@ -196,7 +196,7 @@ code {
   font-weight: 700;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--accent-kh-strong);
+  color: var(--accent-secondary-strong);
 }
 
 .eyebrow::before {
@@ -205,19 +205,19 @@ code {
   height: 3px;
   flex-shrink: 0;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent-fh), var(--gold-brand));
+  background: linear-gradient(90deg, var(--accent-primary), var(--palette-secondary));
 }
 
-.eyebrow--fh {
-  color: var(--accent-fh);
+.eyebrow--primary {
+  color: var(--accent-primary);
 }
 
-.eyebrow--kh {
-  color: var(--accent-kh-strong);
+.eyebrow--secondary {
+  color: var(--accent-secondary-strong);
 }
 
-.eyebrow--sage {
-  color: var(--accent-kh-strong);
+.eyebrow--alt {
+  color: var(--accent-secondary-strong);
 }
 
 .lead {

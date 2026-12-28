@@ -6,9 +6,9 @@
   --bg-surface: #ffffff;
   --bg-subtle: #f7eff3;
   --bg-header: rgba(255, 255, 255, 0.96);
-  --bg-tint-fh: #f7eff3;
-  --bg-tint-kh: #fdf6e7;
-  --bg-tint-sage: #f7eff3;
+  --bg-tint-primary: #f7eff3;
+  --bg-tint-secondary: #fdf6e7;
+  --bg-tint-alt: #f7eff3;
 
   /* Textfarben */
   --text: #24161e;
@@ -19,19 +19,19 @@
   /* Linien (für >= 3:1 auf Formularfeldern ggf. --border-control auf #85767e setzen) */
   --border: #e7d9e0;
   --border-strong: #d4bdc9;
-  --border-fh: #d9b6c7;
-  --border-kh: #e4c986;
-  --border-kh-soft: #ead4a0;
-  --border-sage: #e7d9e0;
+  --border-primary: #d9b6c7;
+  --border-secondary: #e4c986;
+  --border-secondary-soft: #ead4a0;
+  --border-alt: #e7d9e0;
   --border-control: #d4bdc9;
-  --border-fh-control: #a31e65;
-  --border-kh-control: #8a5c00;
-  --border-sage-control: #d4bdc9;
+  --border-primary-control: #a31e65;
+  --border-secondary-control: #8a5c00;
+  --border-alt-control: #d4bdc9;
 
   /* Markenakzente */
-  --bordeaux: #660033;
-  --berry-flame: #b10a68;
-  --gold-brand: #efb30e;
+  --palette-primary-dark: #660033;
+  --palette-primary-vivid: #b10a68;
+  --palette-secondary: #efb30e;
   --brand: #a31e65;
   --brand-deep: #660033;
   --cta-bg: #a31e65;
@@ -41,21 +41,21 @@
   --active-pill-text: #ffffff;
   --skip-bg: #460022;
   --skip-text: #ffffff;
-  --accent-fh: #a31e65;
-  --accent-fh-hover: #b10a68;
-  --accent-fh-strong: #660033;
+  --accent-primary: #a31e65;
+  --accent-primary-hover: #b10a68;
+  --accent-primary-strong: #660033;
 
   /* Gold / Ocker & gemappte Sage-Rollen */
-  --accent-kh-text: #744d00;
-  --accent-kh-strong: #8a5c00;
-  --accent-sage: #660033;
-  --accent-sage-text: #660033;
+  --accent-secondary-text: #744d00;
+  --accent-secondary-strong: #8a5c00;
+  --accent-alt: #660033;
+  --accent-alt-text: #660033;
 
   /* Dekorative Markenakzente – niemals für Fließtext auf hellem Grund */
-  --accent-fh-decor: #ce6297;
-  --accent-kh-decor: #efb30e;
-  --accent-kh-decor-2: #dd9933;
-  --accent-kh-decor-3: #f6c433;
+  --accent-primary-decor: #ce6297;
+  --accent-secondary-decor: #efb30e;
+  --accent-secondary-decor-2: #dd9933;
+  --accent-secondary-decor-3: #f6c433;
 
   /* Demo-Banner */
   --banner-bg: #b3261e;
@@ -163,9 +163,9 @@
     --bg-surface: #22131a;
     --bg-subtle: #2d1822;
     --bg-header: rgba(23, 13, 18, 0.92);
-    --bg-tint-fh: #361827;
-    --bg-tint-kh: #312412;
-    --bg-tint-sage: #2d1822;
+    --bg-tint-primary: #361827;
+    --bg-tint-secondary: #312412;
+    --bg-tint-alt: #2d1822;
 
     --text: #f8ecf2;
     --text-soft: #ebd6df;
@@ -174,14 +174,14 @@
 
     --border: #4a303d;
     --border-strong: #6b4959;
-    --border-fh: #9d5177;
-    --border-kh: #b58c2b;
-    --border-kh-soft: #856b2a;
-    --border-sage: #4a303d;
+    --border-primary: #9d5177;
+    --border-secondary: #b58c2b;
+    --border-secondary-soft: #856b2a;
+    --border-alt: #4a303d;
     --border-control: #8e7481;
-    --border-fh-control: #c46695;
-    --border-kh-control: #d6a83a;
-    --border-sage-control: #8e7481;
+    --border-primary-control: #c46695;
+    --border-secondary-control: #d6a83a;
+    --border-alt-control: #8e7481;
 
     --brand: #f0a1c7;
     --brand-deep: #f7c7dd;
@@ -192,14 +192,14 @@
     --active-pill-text: #170d12;
     --skip-bg: #ea9ec3;
     --skip-text: #170d12;
-    --accent-fh: #f0a1c7;
-    --accent-fh-hover: #f7c7dd;
-    --accent-fh-strong: #f0a1c7;
+    --accent-primary: #f0a1c7;
+    --accent-primary-hover: #f7c7dd;
+    --accent-primary-strong: #f0a1c7;
 
-    --accent-kh-text: #f0c65a;
-    --accent-kh-strong: #efb30e;
-    --accent-sage: #f0a1c7;
-    --accent-sage-text: #f0a1c7;
+    --accent-secondary-text: #f0c65a;
+    --accent-secondary-strong: #efb30e;
+    --accent-alt: #f0a1c7;
+    --accent-alt-text: #f0a1c7;
 
     --banner-bg: #8f1d17;
     --banner-text: #ffffff;
@@ -241,9 +241,9 @@
   --bg-surface: #22131a;
   --bg-subtle: #2d1822;
   --bg-header: rgba(23, 13, 18, 0.92);
-  --bg-tint-fh: #361827;
-  --bg-tint-kh: #312412;
-  --bg-tint-sage: #2d1822;
+  --bg-tint-primary: #361827;
+  --bg-tint-secondary: #312412;
+  --bg-tint-alt: #2d1822;
 
   --text: #f8ecf2;
   --text-soft: #ebd6df;
@@ -252,14 +252,14 @@
 
   --border: #4a303d;
   --border-strong: #6b4959;
-  --border-fh: #9d5177;
-  --border-kh: #b58c2b;
-  --border-kh-soft: #856b2a;
-  --border-sage: #4a303d;
+  --border-primary: #9d5177;
+  --border-secondary: #b58c2b;
+  --border-secondary-soft: #856b2a;
+  --border-alt: #4a303d;
   --border-control: #8e7481;
-  --border-fh-control: #c46695;
-  --border-kh-control: #d6a83a;
-  --border-sage-control: #8e7481;
+  --border-primary-control: #c46695;
+  --border-secondary-control: #d6a83a;
+  --border-alt-control: #8e7481;
 
   --brand: #f0a1c7;
   --brand-deep: #f7c7dd;
@@ -270,14 +270,14 @@
   --active-pill-text: #170d12;
   --skip-bg: #ea9ec3;
   --skip-text: #170d12;
-  --accent-fh: #f0a1c7;
-  --accent-fh-hover: #f7c7dd;
-  --accent-fh-strong: #f0a1c7;
+  --accent-primary: #f0a1c7;
+  --accent-primary-hover: #f7c7dd;
+  --accent-primary-strong: #f0a1c7;
 
-  --accent-kh-text: #f0c65a;
-  --accent-kh-strong: #efb30e;
-  --accent-sage: #f0a1c7;
-  --accent-sage-text: #f0a1c7;
+  --accent-secondary-text: #f0c65a;
+  --accent-secondary-strong: #efb30e;
+  --accent-alt: #f0a1c7;
+  --accent-alt-text: #f0a1c7;
 
   --banner-bg: #8f1d17;
   --banner-text: #ffffff;
