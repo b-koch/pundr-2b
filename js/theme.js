@@ -1,8 +1,6 @@
 (() => {
   const STORAGE_KEY = "pr-theme";
   const root = document.documentElement;
-  
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   function readStoredTheme() {
     try {
@@ -13,52 +11,45 @@
     }
   }
 
+  function storeTheme(theme) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+    }
+  }
+
   function effectiveTheme() {
     const manual = root.getAttribute("data-theme");
-    if (manual === "light" || manual === "dark") {
-      return manual;
-    }
-    /* Für Demo auf light gestellt. */
-    return "light";
-    // return mediaQuery.matches ? "dark" : "light";
+    return manual === "light" || manual === "dark" ? manual : "light";
   }
 
-  function syncToggleButtons() {
-    const isDark = effectiveTheme() === "dark";
-    const label = isDark ? "Hellmodus aktivieren" : "Dunkelmodus aktivieren";
-    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isDark));
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
-    });
-  }
-
-  /* Erst nach Nutzerklick speichern (TDDDG) */
   const stored = readStoredTheme();
   if (stored) {
     root.setAttribute("data-theme", stored);
   }
 
   function init() {
+    const toggles = document.querySelectorAll("[data-theme-toggle]");
+
+    function syncToggleButtons() {
+      const isDark = effectiveTheme() === "dark";
+      const label = isDark ? "Hellmodus aktivieren" : "Dunkelmodus aktivieren";
+      toggles.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+      });
+    }
+
     syncToggleButtons();
 
-    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    toggles.forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = effectiveTheme() === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
-        try {
-          window.localStorage.setItem(STORAGE_KEY, next);
-        } catch {
-          /* Speicher im privaten Modus oder restriktiven Kontexten optional */
-        }
+        storeTheme(next);
         syncToggleButtons();
       });
-    });
-
-    mediaQuery.addEventListener("change", () => {
-      if (!root.getAttribute("data-theme")) {
-        syncToggleButtons();
-      }
     });
   }
 

@@ -3,13 +3,15 @@
   const groupView = document.querySelector("[data-view-panel='groups']");
   const scheduleView = document.querySelector("[data-view-panel='schedule']");
 
+  if (viewButtons.length === 0 || !groupView || !scheduleView) {
+    return;
+  }
+
   let currentView = "groups";
 
   function applyView() {
-    if (groupView && scheduleView) {
-      groupView.hidden = currentView !== "groups";
-      scheduleView.hidden = currentView !== "schedule";
-    }
+    groupView.hidden = currentView !== "groups";
+    scheduleView.hidden = currentView !== "schedule";
     viewButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.viewMode === currentView));
     });
@@ -17,8 +19,11 @@
 
   viewButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentView = btn.dataset.viewMode || "groups";
-      applyView();
+      const mode = btn.dataset.viewMode;
+      if (mode === "groups" || mode === "schedule") {
+        currentView = mode;
+        applyView();
+      }
     });
   });
 

@@ -1,5 +1,17 @@
 (() => {
-  /* Demo-Banner schließen */
+  function isBackdropClick(dialog, event) {
+    if (event.target !== dialog) {
+      return false;
+    }
+    const rect = dialog.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  }
+
   const banner = document.querySelector("[data-preview-banner]");
   const bannerClose = document.querySelector("[data-dismiss-banner]");
   if (banner && bannerClose) {
@@ -8,7 +20,6 @@
     });
   }
 
-  /* Natives Mobile-Navigations-Dialog */
   const mobileNav = document.getElementById("mobile-nav");
   const openBtn = document.querySelector("[data-open-nav]");
   const closeBtn = document.querySelector("[data-close-nav]");
@@ -26,74 +37,23 @@
     }
 
     mobileNav.addEventListener("click", (event) => {
-      if (event.target === mobileNav) {
+      if (isBackdropClick(mobileNav, event)) {
+        mobileNav.close();
+        return;
+      }
+      if (event.target instanceof Element && event.target.closest("a")) {
         mobileNav.close();
       }
     });
 
     mobileNav.addEventListener("close", () => {
       openBtn.setAttribute("aria-expanded", "false");
-      openBtn.focus();
+      if (openBtn.offsetParent !== null) {
+        openBtn.focus();
+      }
     });
   }
 
-  /* E-Mail kopieren mit aria-live-Rückmeldung */
-  const statusRegion = document.querySelector("[data-live-status]");
-  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
-    const defaultLabel = btn.textContent.trim();
-    let timerId;
-
-    btn.addEventListener("click", async () => {
-      const value = btn.getAttribute("data-copy-email");
-      if (!value) {
-        return;
-      }
-
-      let copied = false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(value);
-          copied = true;
-        }
-      } catch {
-        copied = false;
-      }
-
-      if (!copied) {
-        const helper = document.createElement("textarea");
-        helper.value = value;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        try {
-          copied = document.execCommand("copy");
-        } catch {
-          copied = false;
-        }
-        helper.remove();
-      }
-
-      window.clearTimeout(timerId);
-      if (copied) {
-        btn.classList.add("is-copied");
-        btn.textContent = "Kopiert";
-        if (statusRegion) {
-          statusRegion.textContent = `E-Mail-Adresse ${value} wurde kopiert.`;
-        }
-      } else if (statusRegion) {
-        statusRegion.textContent = `Bitte manuell kopieren: ${value}`;
-      }
-
-      timerId = window.setTimeout(() => {
-        btn.classList.remove("is-copied");
-        btn.textContent = defaultLabel;
-      }, 2400);
-    });
-  });
-
-  /* Demo-Kontaktformular: verhindert echten Versand im Prototyp */
   const demoForm = document.querySelector("[data-demo-form]");
   const demoNotice = document.querySelector("[data-demo-notice]");
   if (demoForm) {
@@ -106,7 +66,6 @@
     });
   }
 
-  /* Dezenter Scroll-Reveal – Inhalte bleiben ohne JS sofort sichtbar */
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -126,8 +85,7 @@
     );
 
     revealItems.forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
+      if (item.getBoundingClientRect().top < window.innerHeight * 0.95) {
         item.classList.add("is-visible");
       } else {
         observer.observe(item);
