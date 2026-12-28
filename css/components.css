@@ -998,13 +998,12 @@
   color: var(--text-soft);
 }
 
-/* Warme Hinweisbox */
 .info-box {
   padding: clamp(1.25rem, 3vw, 1.9rem);
   border-radius: var(--radius-md);
-  background: var(--bg-tint-secondary);
-  border: 1px solid var(--border-secondary-soft);
-  /* border-inline-start: 4px solid var(--accent-secondary-decor-2); */
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
 }
 
 .info-box__list {
