@@ -6,7 +6,9 @@
   --bg-surface: #ffffff;
   --bg-subtle: #f9f4f7;
   --bg-header: rgba(255, 255, 255, 0.96);
-  --bg-tint-primary: #f6eef2;
+  /* --bg-tint-primary: #f6eef2; */
+  /* --bg-tint-primary: #f6eef2a2; */
+  --bg-tint-primary: #f6eef280;
   --bg-tint-secondary: #fdf6e7;
   --bg-tint-alt: #efe5eb;
   --bg-tint-deep: #efe5eb;
@@ -76,7 +78,7 @@
 
   /* Hero & Backdrops*/
   /* --hero-bg: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-tint-primary) 100%); */
-  --hero-bg: var(--bg-tint-primary);
+  --hero-bg: var(--bg-tint-deep);
   --hero-stripe: linear-gradient(
     90deg,
     #660033 0%,

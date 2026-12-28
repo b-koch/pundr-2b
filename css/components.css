@@ -614,6 +614,10 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* .page-hero {
+  background: var(--bg-surface);
+} */
+
 .page-hero::before,
 .hero::before {
   content: none;
